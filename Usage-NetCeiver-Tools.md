@@ -3,6 +3,16 @@
 Requirements:
 - known and IPv6-enabled interface where the NetCeiver is connected to on Layer 2 (link-local)
 
+## List all NetCeivers on link
+
+requires:
+- running vdr with mcli-Plugin and access to socket /var/tmp/mcli.sock
+
+```
+/usr/bin/netcvupdate -l
+fe80::208:54ff:fe**:****    AVR0038/FPGAC94
+```
+
 ## NetCeiver information via IPv6 multicast
 
 * display information received by IPv6 multicast from NetCeiver
@@ -21,7 +31,8 @@ MLD MCGs: 26 Subscribers: 26
 (will continue until CTRL-BREAK)
 
 ## NetCeiver information via mcli-Plugin
-  * retrieve NetCeiver information via mcli-Plugin (socket: /var/tmp/mcli.sock)
+
+retrieve NetCeiver information via mcli-Plugin (socket: /var/tmp/mcli.sock)
 
 ```
 # /usr/bin/netcvdiag -a
@@ -57,4 +68,45 @@ UUID <fe80::208:54ff:fe**:****>:
       strength f3f3, snr f7f7, ber 0000, unc 0000
       NIMCurrent 0
       RotorStatus 0, RotorDiff 0.0
+```
+
+# NetCeiver config management / control
+
+Requires:
+- IPv6 link-local address of NetCeiver
+- known interface on which link the NetCeiver is connected to (in case of multible interfaces on client)
+
+Optional:
+- `lftp` client installed, selected by option `-n` in example below
+
+## NetCeiver config download
+
+```
+LC_ALL=C /usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -D
+INFO  : enable options for FTP client 'lftp'
+UUID fe80::208:54ff:fe**:****: Downloading netceiver.conf ... 
+...
+Download done
+```
+
+## NetCeiver config upload
+
+```
+/usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -U netceiver.conf
+INFO  : enable options for FTP client 'lftp'
+UUID fe80::208:54ff:fe**:****: Uploading netceiver.conf ... 
+...
+Upload done
+```
+
+## NetCeiver reboot
+
+Requires:
+- `tnftp` installed
+- version > 2023-06-18 (older/`lftp` has an issue: https://github.com/vdr-projects/libnetceiver/issues/1)
+
+```
+/usr/bin/netcvupdate -t -d eth1 -i fe80::208:54ff:fe**:**** -R
+INFO  : enable options for FTP client 'tnftp'
+UUID fe80::208:54ff:fe**:****: Issue Reboot... Reboot done
 ```
