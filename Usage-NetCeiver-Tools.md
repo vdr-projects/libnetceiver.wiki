@@ -35,7 +35,7 @@ MLD MCGs: 26 Subscribers: 26
 retrieve NetCeiver information via mcli-Plugin (socket: /var/tmp/mcli.sock)
 
 ```
-# /usr/bin/netcvdiag -a
+/usr/bin/netcvdiag -a
 Count: 1
 NetCeiver 0:
   UUID <fe80::208:54ff:fe**:****>, ALIVE, tuners 3
@@ -82,7 +82,7 @@ Optional:
 ## NetCeiver config download
 
 ```
-LC_ALL=C /usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -D
+/usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -D
 INFO  : enable options for FTP client 'lftp'
 UUID fe80::208:54ff:fe**:****: Downloading netceiver.conf ... 
 ...
