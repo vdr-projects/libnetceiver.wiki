@@ -75,11 +75,23 @@ UUID <fe80::208:54ff:fe**:****>:
 Requires:
 - IPv6 link-local address of NetCeiver
 - known interface on which link the NetCeiver is connected to (in case of multible interfaces on client)
+- expects installed FTP client `ftp` is renamed or hard- or softlinked `tnftp`
 
 Optional:
 - `lftp` client installed, selected by option `-n` in example below
 
 ## NetCeiver config download
+
+### using 'tnftp'
+
+```
+/usr/bin/netcvupdate -d eth1 -i fe80::208:54ff:fe**:**** -D
+INFO  : found in PATH FTP client 'tnftp'
+UUID fe80::208:54ff:fe**:****: Downloading netceiver.conf ... 
+Download done
+```
+
+### using 'lftp'
 
 ```
 /usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -D
@@ -90,6 +102,17 @@ Download done
 ```
 
 ## NetCeiver config upload
+
+### using 'tnftp'
+
+```
+/usr/bin/netcvupdate -d eth1 -i fe80::208:54ff:fe**:**** -U netceiver.conf
+INFO  : found in PATH FTP client 'tnftp'
+UUID fe80::208:54ff:fe**:****: Uploading netceiver.conf ... 
+Upload done
+```
+
+### using 'lftp'
 
 ```
 /usr/bin/netcvupdate -n -d eth1 -i fe80::208:54ff:fe**:**** -U netceiver.conf
@@ -103,10 +126,10 @@ Upload done
 
 Requires:
 - `tnftp` installed
-- version > 2023-06-18 (older/`lftp` has an issue: https://github.com/vdr-projects/libnetceiver/issues/1)
+- version > 2023-06-21 (older/`lftp` has an issue: https://github.com/vdr-projects/libnetceiver/issues/1)
 
 ```
-/usr/bin/netcvupdate -t -d eth1 -i fe80::208:54ff:fe**:**** -R
-INFO  : enable options for FTP client 'tnftp'
+/usr/bin/netcvupdate -d eth1 -i fe80::208:54ff:fe**:**** -R
+INFO  : found in PATH FTP client 'tnftp'
 UUID fe80::208:54ff:fe**:****: Issue Reboot... Reboot done
 ```
